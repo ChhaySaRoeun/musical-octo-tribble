@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional CSS Portfolio</title>
+  <style>
+    :root {
+      --primary: #f8fafc;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    /* --- 1. NAVIGATION --- */
+
+
+    /* --- 2. CAROUSEL SYSTEM --- */
+    .carousel-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      display: block;
+      background: #000;
+
+    }
+
+    /* Logic Inputs */
+    input[name="slider"],
+    #fullscreen-trigger {
+      display: none;
+
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      cursor: zoom-in;
+      /* Tells user they can click to expand */
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+
+    .slide:hover img {
+      opacity: 0.8;
+    }
+
+    /* Slide Transitions */
+    #s1:checked~.slides {
+      transform: translateX(0%);
+    }
+
+    #s2:checked~.slides {
+      transform: translateX(-33.333%);
+    }
+
+    #s3:checked~.slides {
+      transform: translateX(-66.666%);
+    }
+
+    /* --- 3. COUNTER --- */
+    .counter {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 10;
+    }
+
+    #s1:checked~.counter::before {
+      content: "01 / 03";
+    }
+
+    #s2:checked~.counter::before {
+      content: "02 / 03";
+    }
+
+    #s3:checked~.counter::before {
+      content: "03 / 03";
+    }
+
+    /* --- 4. NAVIGATION BUTTONS (Next/Back) --- */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+      border-radius: 50%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 20;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: 0.3s;
+      color: white;
+      font-size: 1.5rem;
+    }
+
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    /* Show buttons based on state */
+    #s1:checked~.prev.label-3,
+    #s1:checked~.next.label-2 {
+      display: flex;
+    }
+
+    #s2:checked~.prev.label-1,
+    #s2:checked~.next.label-3 {
+      display: flex;
+    }
+
+    #s3:checked~.prev.label-2,
+    #s3:checked~.next.label-1 {
+      display: flex;
+    }
+
+    /* --- 5. FULLSCREEN LIGHTBOX LOGIC --- */
+    #fullscreen-trigger:checked~.carousel-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+
+    }
+
+    #fullscreen-trigger:checked~.carousel-container .slide {
+      cursor: zoom-out;
+      padding-top: 30px;
+    }
+
+    /* --- 6. CONTENT SECTIONS --- */
+    .content {
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 20px;
+      transition: 0.3s;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+
+
+    /* --- HEADER --- */
+    header {
+      background: var(--usa-blue);
+      color: var(--usa-white);
+      padding: 0 10%;
+      min-height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--usa-red);
+      background: var(--usa-white);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      ;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 15px 5%;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* --- CONTENT SECTIONS --- */
+    .content-wrap {
+      padding: 40px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      color: var(--usa-blue);
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--grey-border);
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: var(--usa-red);
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 30px;
+      text-align: justify;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .specs-table th {
+      background-color: var(--usa-blue);
+      color: var(--white);
+      padding: 15px;
+      text-align: left;
+      width: 30%;
+    }
+
+    .specs-table td {
+      padding: 15px;
+      border-bottom: 1px solid var(--grey-border);
+      color: #444;
+      font-weight: 500;
+    }
+
+    .specs-table tr:nth-child(even) {
+      background-color: var(--grey-light);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    .gallery-item {
+      position: relative;
+      width: 100%;
+      padding-top: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 2px solid var(--grey-border);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover {
+      border-color: var(--usa-red);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* --- CONTACT SECTION --- */
+    #contact {
+      padding: 60px 40px;
+      background: linear-gradient(to bottom, var(--white) 0%, var(--grey-light) 100%);
+      border-top: 1px solid var(--grey-border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-bottom: 3px solid var(--usa-blue);
+      transition: 0.3s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-bottom-color: var(--usa-red);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .c-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--usa-blue);
+      color: #0047AB;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .c-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .contact-card h4 {
+      color: #000;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .contact-card p {
+      color: #000000;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* --- LIGHTBOX (FULL SCREEN MAXIMIZED + PRETTY BUTTONS) --- */
+    .lightbox-target {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.98);
+      /* Deep dark background */
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-target:target {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-content {
+      position: relative;
+      /* Occupy full screen to allow centering */
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-content img {
+      /* Maximize size based on screen, preserving aspect ratio */
+      max-width: 95vw;
+      max-height: 95vh;
+      width: auto;
+      height: auto;
+      border: none;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+      object-fit: contain;
+      /* Ensures the image fits without stretching */
+    }
+
+    /* Fixed Navigation Buttons */
+    .lb-btn {
+      position: fixed;
+      /* Fixed relative to screen, not image */
+      top: 50%;
+      transform: translateY(-50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(40, 40, 40, 0.6);
+      /* Modern dark translucent */
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      z-index: 10001;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    .lb-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: currentColor;
+    }
+
+    .lb-btn:hover {
+      background: var(--usa-red);
+      border-color: var(--usa-red);
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 0 25px rgba(217, 4, 41, 0.5);
+    }
+
+    .lb-prev {
+      left: 30px;
+    }
+
+    .lb-next {
+      right: 30px;
+    }
+
+    /* Fixed Close Button */
+    .lb-close {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: rgba(40, 40, 40, 0.6);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      z-index: 10001;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .lb-close svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    .lb-close:hover {
+      background: var(--usa-red);
+      border-color: var(--usa-red);
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    @media (max-width: 900px) {
+      .lb-prev {
+        left: 15px;
+        width: 50px;
+        height: 50px;
+      }
+
+      .lb-next {
+        right: 15px;
+        width: 50px;
+        height: 50px;
+      }
+
+      .lb-close {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    /* --- FOOTER (UPDATED UI) --- */
+    footer {
+      background: #0047AB;
+      /* Slightly darker than header */
+      color: var(--white);
+      padding: 60px 5% 30px;
+      border-top: 5px solid var(--usa-red);
+      position: relative;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-col h3 {
+      color: var(--usa-red);
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      color: #ccc;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .footer-col a:hover {
+      color: var(--white);
+      transform: translateX(5px);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 25px;
+      border-top: 6px #f5f7fa;
+
+      font-size: 0.9rem;
+    }
+
+    /* --- FLOATING ICONS --- */
+    .float-container {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 5000;
+    }
+
+    .float-btn {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow-float);
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .float-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    .btn-messenger {
+      background: #0084FF;
+      border: 2px solid white;
+    }
+
+    .btn-email {
+      background: #FF0000;
+      border: 2px solid white;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header style="background-color: #0047AB;">
+    <div class="logo"><img src="https://i.postimg.cc/T3Vyc7xQ/logo.png" alt="" width="150px"></div>
+    <nav>
+      <ul>
+        <li><a style="color: #f5f7fa;" href="https://www.ebay.com/str/americanexcavators">Home</a></li>
+        <li><a style="color: #f5f7fa;" href="#contact-section">Contact Us</a></li>
+        <li><a style="color: #f5f7fa;" href="https://www.ebay.com/str/americanexcavators?_tab=about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <input type="checkbox" id="fullscreen-trigger">
+
+  <div class="carousel-container">
+    <input type="radio" name="slider" id="s1" checked style="margin-top: 30%;">
+    <input type="radio" name="slider" id="s2">
+    <input type="radio" name="slider" id="s3">
+
+    <div class="counter"></div>
+
+    <div class="slides" style="height: auto;">
+      <label for="fullscreen-trigger" class="slide">
+        <img src="https://i.postimg.cc/GtS9c65X/6.png" style="width:100%; height: auto;">
+
+      </label>
+      <label for="fullscreen-trigger" class="slide">
+        <img src="https://i.postimg.cc/Tw74YQ11/Naga.png">
+
+      </label>
+      <label for="fullscreen-trigger" class="slide">
+        <img src="https://i.postimg.cc/9F7MHHbZ/19.png">
+
+      </label>
+    </div>
+
+    <label for="s3" class="nav-btn prev label-3">❮</label>
+    <label for="s1" class="nav-btn prev label-1">❮</label>
+    <label for="s2" class="nav-btn prev label-2">❮</label>
+
+    <label for="s2" class="nav-btn next label-2">❯</label>
+    <label for="s3" class="nav-btn next label-3">❯</label>
+    <label for="s1" class="nav-btn next label-1">❯</label>
+  </div>
+
+  <div style="margin:auto;font-family:Arial,Helvetica,sans-serif;color:#222;background:#ffffff;">
+
+    <!-- HEADER -->
+    <div style="background:#0047AB	;color:#ffffff;padding:25px;text-align:center;">
+      <h1 style="margin:0;font-size:32px;letter-spacing:1px;">TERROR XX Mini Excavator</h1>
+      <p style="margin:10px 0 0;font-size:16px;color:#FF0000;">
+        Compact Power • Kubota Engine • Professional Performance
+      </p>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div style="padding:25px;text-align:center;">
+      <p style="font-size:16px;line-height:1.6;">
+        The TYPHON TERROR XX 1.8-ton mini excavator is ideal for tight spaces, landscaping, trenching, gardening,
+        farming, and utility work. Powered by a reliable EPA-certified Kubota D902 diesel engine, it delivers strong
+        digging force, fuel efficiency, and long-lasting durability. Features narrow 1100 mm width, rubber tracks, low
+        ground pressure, quick hitch, and multiple attachments. Available for local pickup or shipping across the USA.
+ mini excavator, 1.8-ton, landscaping, trenching, gardening, farming, utility work, Kubota
+        engine, fuel efficient, durable, tight spaces, attachments.
+      </p>
+    </div>
+
+    <!-- KEY FEATURES -->
+    <div style="background:#f5f7fa;padding:25px;">
+      <h2 style="color:#0047AB	;border-left:6px solid #FF0000;padding-left:10px;">
+        Key Features
+      </h2>
+      <ul style="font-size:15px;line-height:1.8; padding:25px">
+        <li>✔ EPA-Certified Kubota D902 Engine — Reliable 3-cylinder diesel for strong torque, low noise/vibration, and
+          long service life.</li>
+        <li>✔ Compact & Maneuverable — 1100 mm width, minimal tail swing radius (~1013 mm), and boom swing for
+          tight-spot operation.</li>
+        <li>✔ Rubber Tracks & Low Ground Pressure — Excellent stability with minimal surface impact.</li>
+        <li>✔ User-Friendly Controls — Smooth joystick operation, easy startup, and transport</li>
+        <li>✔ Versatile & Loaded — Comes with quick hitch and a full suite of attachments for immediate productivity.
+        </li>
+      </ul>
+    </div>
+
+    <!-- SPECIFICATIONS -->
+    <div style="padding:25px;">
+      <h2 style="color:#0047AB	;border-left:6px solid #FF0000;padding-left:10px; margin-bottom: 10px;">
+        Specifications
+      </h2>
+
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <tr style="background:#0047AB	;color:#ffffff;">
+          <th style="padding:10px;text-align:left">Item</th>
+          <th style="padding:10px;text-align:left">Details</th>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Weight</td>
+          <td style="padding:10px;">Kubota D902 Diesel</td>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Engine</td>
+          <td style="padding:10px;">4,000 lbs (approx. 1.8 tons)</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">Rated Power</td>
+          <td style="padding:10px;">11.8 kW @ 2300 RPM</td>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Bucket Capacity</td>
+          <td style="padding:10px;">0.02 m³</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">Travel Speed</td>
+          <td style="padding:10px;">1.8 km/h</td>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Gradeability</td>
+          <td style="padding:10px;">30°</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">Ground Pressure</td>
+          <td style="padding:10px;">3.22 kgf/cm²</td>
+        </tr>
+      </table>
+    </div>
+    <!-- ================= ATTACHMENTS ================= -->
+    <div style="padding:25px;background:#ffffff;">
+      <h2 style="color:#0047AB;border-left:6px solid #FF0000;padding-left:10px; margin-bottom: 10px;">
+        Optional Attachments
+      </h2>
+
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <tr style="background:#0047AB;color:#ffffff;">
+          <th style="padding:10px;text-align:left">Attachment</th>
+          <th style="padding:10px;text-align:left">Application</th>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Quick Hitch</td>
+          <td style="padding:10px;">Fast attachment changes</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">200mm Narrow Bucket</td>
+          <td style="padding:10px;">Utility trenching</td>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">500mm Mud Bucket</td>
+          <td style="padding:10px;">General digging</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">Rake</td>
+          <td style="padding:10px;">Land clearing</td>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Ripper</td>
+          <td style="padding:10px;">Hard soil breaking</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">Grapple</td>
+          <td style="padding:10px;">Log & debris handling</td>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Auger</td>
+          <td style="padding:10px;">Post holes</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">Skeleton Bucket</td>
+          <td style="padding:10px;">Soil screening</td>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">600mm Tilting Bucket</td>
+          <td style="padding:10px;">Grading</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">Hydraulic Break Hammer</td>
+          <td style="padding:10px;">Demolition</td>
+        </tr>
+      </table>
+    </div>
+    <!-- HYDRAULIC SYSTEM -->
+    <div style="background:#f5f7fa;padding:25px;">
+      <h2 style="color:#0047AB;border-left:6px solid #FF0000;padding-left:10px;">
+        Hydraulic System
+      </h2>
+      <ul style="font-size:15px;line-height:1.8; padding:25px">
+        <li>Main Pump Flow: <strong>23 L/min</strong></li>
+        <li>Pilot Flow: <strong>6.9 L/min</strong></li>
+        <li>Pump Flow Rate: <strong>10 ml/r + 3 ml/r</strong></li>
+        <li>System Pressure: <strong>15–16 MPa</strong></li>
+        <li>Hydraulic Tank Capacity: <strong>20.5 L</strong></li>
+      </ul>
+    </div>
+
+    <!-- WORKING RANGE -->
+    <div style="padding:25px;">
+      <h2 style="color:#0047AB;border-left:6px solid #FF0000;padding-left:10px; margin-bottom: 10px;">
+        Working Range
+      </h2>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <tr style="background:#0047AB;color:#ffffff;">
+          <th style="padding:10px;text-align:left;">Function</th>
+          <th style="padding:10px;text-align:left;">Measurement</th>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Max Digging Depth</td>
+          <td style="padding:10px;">2160 mm</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;">Max Digging Distance</td>
+          <td style="padding:10px;">3130 mm</td>
+        </tr>
+        <tr style="background:#f5f7fa;">
+          <td style="padding:10px;">Max Dumping Height</td>
+          <td style="padding:10px;">1637 mm</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- SHIPPING -->
+    
+    <h2 class="section-title" style="margin: 25px; ;color:#0047AB;border-left:6px solid #FF0000;padding-left:10px;">
+      Gallery (Click to View)</h2>
+    <div class="gallery-grid" style="padding:25px">
+      <a class="gallery-item" href="#img1"><img src="https://i.postimg.cc/132kvVVW/3.png" alt="View 1"></a>
+      <a class="gallery-item" href="#img2"><img src="https://i.postimg.cc/132kvVVW/3.png" alt="View 2"></a>
+      <a class="gallery-item" href="#img3"><img src="https://i.postimg.cc/132kvVVW/3.png" alt="View 3"></a>
+      <a class="gallery-item" href="#img4"><img src="https://i.postimg.cc/132kvVVW/3.png" alt="View 4"></a>
+      <a class="gallery-item" href="#img5"><img src="https://i.postimg.cc/132kvVVW/3.png" alt="View 5"></a>
+    </div>
+
+    <div style="background:var(--usa-blue); color:white; padding:30px; border-radius:8px; margin-top:20px;">
+      <h3 style="color:var(--usa-red); margin-bottom:10px;">SHIPPING & DELIVERY</h3>
+      <p>We ship nationwide across the USA. Flatbed delivery available. Please contact us via eBay messenger for quotes.
+      </p>
+    </div>
+  </div>
+
+  <!-- NEW CONTACT SECTION -->
+  <div id="contact" style="background-color: #f5f7fa; padding:25px;">
+    <h2 class="section-title" style="text-align: center;color: #000000;">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="c-icon"><svg viewBox="0 0 24 24">
+            <path
+              d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 1.25 0 2.45.2 3.57.57.35.13.46.52.24 1.02l-2.2 2.2z" />
+          </svg></div>
+        <h4><a href="tel:+855 99741745">Call Us</a></h4>
+        <p><a href="tel:+1 213-214-2203">+1 213-214-2203</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon"><svg viewBox="0 0 24 24">
+            <path
+              d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+          </svg></div>
+        <h4><a href="mailto:AmericanExcavators@gmail.com">Email Us</a></h4>
+        <p><a href="mailto:AmericanExcavators@gmail.com">AmericanExcavators@gmail.com</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon"><svg viewBox="0 0 24 24">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+          </svg></div>
+        <h4><a href="https://www.google.com/maps/place/TYPHON+Machinery/@1.8882196,104.2469704,120358m/data=!3m2!1e3!5s0x31da182b715da61b:0xca404fa5fb5b144c!4m6!3m5!1s0x31da198a8679507b:0x389e04d46c37b256!8m2!3d1.3226408!4d103.8706094!16s%2Fg%2F11tdc21j16?hl=en&entry=ttu&g_ep=EgoyMDI2MDIxNy4wIKXMDSoASAFQAw%3D%3D">Our Location</a></h4>
+        <address><p>2522 S Malt Ave.<br>Commerce, CA 90040
+          United States</p></address>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon"><svg viewBox="0 0 24 24">
+            <path
+              d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+          </svg></div>
+        <h4>Working Hours</h4>
+        <p>Mon - Fri / 9 am–5 pm</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>AmericanExcavator</h3>
+        <ul>
+          <p style="margin:0 0 15px 0;">
+            Buy with confidence from AmericanExcavator. Our durable, affordable heavy equipment is backed by a full 3S
+            distributorship (sales, service, and spare parts).
+          </p>
+
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>SHIPPING</h3>
+        <p style="margin:0 0 15px 0;">
+          All import taxes, documentation, and EPA fees are covered by us. Free delivery within mainland USA or pickup
+          from our Commerce, CA warehouse. Ships in 7–10 business days, delivery in 7–14 days.
+        </p>
+
+
+      </div>
+      <div class="footer-col">
+        <h3>WARRANTY</h3>
+        <ul>
+          <p style="margin:0 0 15px 0;">
+            1-year warranty with free spare parts (labor and logistics not included).
+          </p>
+
+          <p style="margin:0;">
+            Please note we do not cover the logistics costs and the labour involved.
+          </p>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright" style="color: #FF0000;">Copyright ©KiuQ 2026 All Rights Reserved.&nbsp;</div>
+  </footer>
+
+  </div>
+
+  <!-- LIGHTBOX SYSTEM (Updated Layout & Style) -->
+
+  <div class="lightbox-target" id="img1" style="color: #0f172a;">
+    <div class="lightbox-content">
+      <img src="https://i.postimg.cc/132kvVVW/3.png" alt="Full Screen">
+      <a href="#img5" class="lb-btn lb-prev" title="Previous"><svg viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg></a>
+      <a href="#img2" class="lb-btn lb-next" title="Next"><svg viewBox="0 0 24 24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+        </svg></a>
+      <a href="#_" class="lb-close" title="Close"><svg viewBox="0 0 24 24">
+          <path
+            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+        </svg></a>
+    </div>
+  </div>
+
+  <div class="lightbox-target" id="img2">
+    <div class="lightbox-content">
+      <img src="https://i.postimg.cc/132kvVVW/3.png" alt="Full Screen">
+      <a href="#img1" class="lb-btn lb-prev" title="Previous"><svg viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg></a>
+      <a href="#img3" class="lb-btn lb-next" title="Next"><svg viewBox="0 0 24 24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+        </svg></a>
+      <a href="#_" class="lb-close" title="Close"><svg viewBox="0 0 24 24">
+          <path
+            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+        </svg></a>
+    </div>
+  </div>
+
+  <div class="lightbox-target" id="img3">
+    <div class="lightbox-content">
+      <img src="https://i.postimg.cc/132kvVVW/3.png" alt="Full Screen">
+      <a href="#img2" class="lb-btn lb-prev" title="Previous"><svg viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg></a>
+      <a href="#img4" class="lb-btn lb-next" title="Next"><svg viewBox="0 0 24 24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+        </svg></a>
+      <a href="#_" class="lb-close" title="Close"><svg viewBox="0 0 24 24">
+          <path
+            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+        </svg></a>
+    </div>
+  </div>
+
+  <div class="lightbox-target" id="img4">
+    <div class="lightbox-content">
+      <img src="https://i.postimg.cc/132kvVVW/3.png" alt="Full Screen">
+      <a href="#img3" class="lb-btn lb-prev" title="Previous"><svg viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg></a>
+      <a href="#img5" class="lb-btn lb-next" title="Next"><svg viewBox="0 0 24 24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+        </svg></a>
+      <a href="#_" class="lb-close" title="Close"><svg viewBox="0 0 24 24">
+          <path
+            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+        </svg></a>
+    </div>
+  </div>
+
+  <div class="lightbox-target" id="img5">
+    <div class="lightbox-content">
+      <img src="https://i.postimg.cc/132kvVVW/3.png" alt="Full Screen">
+      <a href="#img4" class="lb-btn lb-prev" title="Previous"><svg viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg></a>
+      <a href="#img1" class="lb-btn lb-next" title="Next"><svg viewBox="0 0 24 24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+        </svg></a>
+      <a href="#_" class="lb-close" title="Close"><svg viewBox="0 0 24 24">
+          <path
+            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+        </svg></a>
+    </div>
+  </div>
+
+  <!-- FLOATING ICONS -->
+  <div class="float-container">
+    <a href="https://m.me/typhonmachinery/" target="_blank" class="float-btn btn-messenger"
+      data-tooltip="Chat on Messenger"><svg viewBox="0 0 24 24">
+        <path
+          d="M12 2C6.48 2 2 6.03 2 11c0 2.87 1.56 5.47 3.97 7.09.25.17.41.46.41.77v2.36c0 .48.56.74.93.44l2.53-2.03c.2-.16.46-.23.71-.19 1.08.18 2.2.27 3.35.27 5.52 0 10-4.03 10-9s-4.48-9-10-9zm1.19 11.32l-2.6-2.77-5.07 2.77 5.58-5.92 2.6 2.77 5.07-2.77-5.58 5.92z" />
+      </svg></a>
+    <a href="mailto:AmericanExcavators@gmail.com" class="float-btn btn-email" data-tooltip="Send Email"><svg
+        viewBox="0 0 24 24">
+        <path
+          d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+      </svg></a>
+  </div>
+
+
+  </div>
+
+
+</body>
+
+</html>
